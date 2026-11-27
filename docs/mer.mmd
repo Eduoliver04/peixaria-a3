@@ -1,0 +1,70 @@
+erDiagram
+    USUARIOS ||--o{ PEDIDOS : "registra"
+    CLIENTES ||--o{ PEDIDOS : "faz"
+    PEDIDOS ||--|{ ITENS_PEDIDO : "contém"
+    PRODUTOS ||--o{ ITENS_PEDIDO : "aparece em"
+    CATEGORIAS ||--o{ PRODUTOS : "classifica"
+    FORNECEDORES ||--o{ PRODUTOS : "fornece"
+
+    USUARIOS {
+        int id PK
+        varchar nome
+        varchar email UK
+        varchar senha_hash
+        enum perfil
+        tinyint ativo
+        datetime ultimo_acesso
+        datetime criado_em
+    }
+    CATEGORIAS {
+        int id PK
+        varchar nome UK
+        varchar descricao
+    }
+    FORNECEDORES {
+        int id PK
+        varchar razao_social
+        char cnpj UK
+        varchar telefone
+        varchar email
+        varchar cidade
+        char uf
+    }
+    PRODUTOS {
+        int id PK
+        varchar nome
+        int categoria_id FK
+        int fornecedor_id FK
+        enum origem
+        decimal preco_kg
+        decimal estoque_kg
+        tinyint ativo
+        date data_cadastro
+    }
+    CLIENTES {
+        int id PK
+        varchar nome
+        enum tipo
+        varchar documento UK
+        varchar telefone
+        varchar email
+        varchar endereco
+        varchar cidade
+        date data_cadastro
+    }
+    PEDIDOS {
+        int id PK
+        int cliente_id FK
+        int usuario_id FK
+        date data_pedido
+        enum status
+        enum forma_pagamento
+        varchar observacao
+    }
+    ITENS_PEDIDO {
+        int id PK
+        int pedido_id FK
+        int produto_id FK
+        decimal quantidade_kg
+        decimal preco_unitario
+    }
